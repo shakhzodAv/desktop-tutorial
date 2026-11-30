@@ -1,5 +1,33 @@
-# Welcome to GitHub Desktop!
+# DropSpot
 
-This is your README. READMEs are where you can communicate what your project is and how to use it.
+Передача файлов в локальной сети: поиск по UDP, передача по TCP, проверка SHA-256.
+Нужен Python 3.8+ с Tkinter (проверено на 3.12 и 3.13 в Linux; 3.8, Windows и macOS не проверялись).
+Сторонние библиотеки не нужны. В Windows вместо `python` может понадобиться `py`.
 
-Write your name on line 6, save it, and then head back to GitHub Desktop.
+## Запуск (в папке проекта)
+    python gui.py                      # окно, на обоих компьютерах
+    python gui.py --name Test --port 0 # второй экземпляр на том же компьютере
+
+1. «Найти устройства», выбрать получателя (или ввести IP и порт из его окна).
+2. «Выбрать файл», «Отправить».
+3. Получатель нажимает «Принять». Файл сохраняется в папку `received`.
+
+## Консоль
+    python cli.py receive
+    python cli.py discover
+    python cli.py send 192.168.0.10 photo.jpg --port 50505
+
+## Тесты
+    python -m unittest -v
+
+## Если не работает
+- Оба компьютера в одной сети (не гостевой), VPN выключен.
+- Разрешите Python в брандмауэре для частной сети (UDP 37020 и TCP-порт из окна).
+- Поиск пуст: введите IP получателя вручную.
+- Linux, нет Tkinter: `sudo apt install python3-tk`.
+
+Данные не шифруются: используйте только в доверенной сети.
+
+## Файлы
+config.py (настройки), protocol.py (сообщения), transfer.py (TCP и сохранение),
+discovery.py (UDP), gui.py (окно), cli.py (консоль), test_dropspot.py (тесты).
